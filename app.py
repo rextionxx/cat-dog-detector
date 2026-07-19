@@ -16,6 +16,9 @@ from flask import Flask, render_template, request
 from PIL import Image
 from ultralytics import YOLO
 
+import torch
+torch.set_num_threads(1)  # keeps memory/CPU use low on small free-tier servers
+
 app = Flask(__name__)
 
 # Load my trained model once when the app starts (not on every request,
@@ -49,9 +52,16 @@ def index():
                 # Open the uploaded image and make sure it's RGB
                 img = Image.open(file.stream).convert("RGB")
 
+                # Shrink very large photos before detection. Phone photos can
+                # be 4000+ pixels wide, which uses a lot of memory - the model
+                # only needs ~640px anyway, so this saves RAM without hurting
+                # accuracy (important on free hosting with limited memory).
+                img.thumbnail((1024, 1024))
+
                 # Run the model (conf=0.4 means only show predictions the
-                # model is at least 40% confident about)
-                results = model.predict(img, conf=0.4, verbose=False)
+                # model is at least 40% confident about; imgsz=416 matches
+                # the size the model was trained at and uses less memory)
+                results = model.predict(img, conf=0.4, imgsz=416, verbose=False)
                 r = results[0]
 
                 # r.plot() returns the image with boxes drawn on it (BGR)
