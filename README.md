@@ -2,7 +2,7 @@
 
 A web app that detects cats and dogs in photos using a **YOLOv8 object detection model** I trained on my own dataset of 353 labeled images (annotated in Roboflow). The app is built with **Flask**, containerized with **Docker**, and deployed on **Hugging Face Spaces**.
 
-> 🔗 **Live demo:** `PASTE-YOUR-DEPLOYMENT-LINK-HERE`
+> 🔗 **Live demo:** https://cat-dog-detector-eot9.onrender.com
 
 ## 📸 Preview
 
