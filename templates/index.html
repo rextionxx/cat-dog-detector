@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat &amp; Dog Detector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #1d2a23;
+      color: #f2ede3;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: #f2ede3;
+      color: #24312a;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      height: fit-content;
+    }
+
+    .eyebrow {
+      font-family: Verdana, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #7a8a5a;
+      margin-bottom: 8px;
+    }
+
+    h1 { font-size: 34px; margin-bottom: 6px; }
+
+    .subtitle {
+      font-family: Verdana, sans-serif;
+      font-size: 13px;
+      color: #5c6b60;
+      margin-bottom: 28px;
+    }
+
+    form {
+      border: 2px dashed #a9b39b;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      background: #eae4d6;
+    }
+
+    input[type="file"] {
+      font-family: Verdana, sans-serif;
+      font-size: 13px;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: Verdana, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      background: #35543f;
+      color: #f2ede3;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+    }
+
+    button:hover { background: #24402e; }
+
+    .error {
+      font-family: Verdana, sans-serif;
+      font-size: 13px;
+      background: #f3d9d3;
+      color: #7a3326;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 20px;
+    }
+
+    .results { margin-top: 28px; }
+
+    .results h2 {
+      font-size: 20px;
+      border-bottom: 2px solid #a9b39b;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .results img {
+      width: 100%;
+      border-radius: 10px;
+      border: 3px solid #35543f;
+    }
+
+    .detections {
+      font-family: Verdana, sans-serif;
+      font-size: 14px;
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .detections li {
+      background: #eae4d6;
+      border-left: 4px solid #7a8a5a;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="eyebrow">YOLOv8 Object Detection</p>
+    <h1>Cat &amp; Dog Detector</h1>
+    <p class="subtitle">Upload a photo and my trained model will find the cats and dogs in it, draw boxes around them, and tell you how confident it is.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*">
+      <button type="submit">Detect</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result_image %}
+      <div class="results">
+        <h2>Result</h2>
+        <img src="data:image/jpeg;base64,{{ result_image }}" alt="Detection result">
+        <ul class="detections">
+          {% for d in detections %}
+            <li>{{ d }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+  </div>
+</body>
+</html>
